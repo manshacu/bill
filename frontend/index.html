@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEPCO Bill Calculator Pro</title>
+    <!-- Modern Typeface -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+        <svg id="icon-sun" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="icon-moon" class="icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">
+                <span class="gradient-text">MEPCO</span> Bill Calculator <span class="badge">PRO</span>
+            </h1>
+            <p class="subtitle">Quickly fetch and calculate multiple utility bills in one go.</p>
+        </header>
+
+        <!-- Main Content (Glassmorphism card) -->
+        <main class="glass-card">
+            <div class="input-section">
+                <label for="ref-ids" class="input-label">Enter 14-Digit Reference IDs <span class="muted">(One per line)</span></label>
+                <textarea id="ref-ids" class="textarea" rows="6" placeholder="Example:&#10;12345678901234&#10;98765432109876"></textarea>
+            </div>
+
+            <div class="action-section">
+                <button id="calculate-btn" class="btn btn-primary">
+                    <span class="btn-text">Calculate Bills</span>
+                    <span class="loader hidden"></span>
+                </button>
+                <div id="progress-indicator" class="progress-indicator hidden">
+                    Processing... Please wait.
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results-section" class="results-section hidden">
+                <h2 class="section-title">Result Details</h2>
+                <div class="table-wrapper">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Reference ID</th>
+                                <th>Customer Name</th>
+                                <th class="amount-col">Amount (Rs)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body">
+                            <!-- Rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Grand Total -->
+                <div class="grand-total-bar">
+                    <span class="total-label">Grand Total:</span>
+                    <span id="grand-total-amount" class="total-amount">Rs. 0</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
